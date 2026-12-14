@@ -1,0 +1,35 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Demo to Short · Megan Liu</title>
+<style>
+*{box-sizing:border-box}body{background:#10111a;color:#f6f6ff;font:16px/1.5 system-ui;margin:auto;padding:4vw;max-width:1180px}header,footer{display:flex;justify-content:space-between;gap:20px;border-bottom:1px solid #393a48;padding-bottom:20px}small,header,footer,label{font:13px/1.6 monospace;color:#bcbad2}h1{font-size:clamp(48px,8vw,96px);letter-spacing:-.07em;line-height:1;margin:40px 0 16px}b{color:#c1ff72}main{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:34px 0}section{background:#1b1c29;padding:26px;border-radius:22px}input,select,button,textarea{font:inherit;color:white;background:#10111a;border:1px solid #424357;padding:12px;border-radius:10px;width:100%;margin:5px 0 13px}button{background:#c1ff72;color:#10111a;font-weight:750;cursor:pointer}textarea{height:270px;font:14px/1.6 monospace}h2{letter-spacing:-.04em}article{background:#c3bcff;color:#19172f;border-radius:22px;padding:28px}strong{display:block;font-size:clamp(32px,5vw,60px);letter-spacing:-.055em}footer{margin-top:30px}@media(max-width:720px){main{grid-template-columns:1fr}section{padding:17px}}
+</style>
+<header><b>MEGAN LIU / GTM LAB</b> <a style="color:inherit" href="https://gtmegan.com/">← READ MEGAN</a></header>
+<h1>Demo to Short<b>.</b></h1>Turn a screen recording into a 20-second product story. Build a brief, then bring it to your agent.
+<main><section><small>01 / CREATIVE BRIEF</small><h2>What can viewers verify?</h2>
+<label for=p>STARTING POINT</label><select id=p><option>Mobile CAD</option><option>PDF review</option><option>SaaS reporting</option></select>
+<div id=fields></div></section>
+<section><small>02 / AGENT HANDOFF</small><h2>Ready for your footage</h2><textarea readonly aria-label="Agent prompt" id=out></textarea><button id=copy>Copy agent prompt ↗</button><small>Attach approved footage and a logo in your agent. This page runs locally. It does not render or publish videos.</small></section></main>
+<article>FIELD NOTES　 /　 MOBILE CAD EXAMPLE<strong>8,100 mm</strong>How far apart are these columns?<p>Show the two taps. Hold the plan dimension for 2.5 seconds. Circle the span and flag it for a field check.</p><hr><p>A　Jobsite context　 /　 B　Measured span</p>Keep the question fixed. Compare clicks per cover impression where available. Test opening retention separately.</article>
+<footer>MEGAN LIU　 /　 PRODUCT MARKETING <span><a style="color:inherit" href="https://github.com/Megan124-CODE/gtmegan/tree/main/demo-to-short">GitHub ↗</a></span></footer>
+<script>
+const $=id=>document.getElementById(id), data=[['Mobile CAD viewer','US contractor on site','Check column spacing','8,100 mm between selected centers on the plan','Open a drawing on your phone'],['PDF review app','Estimator reviewing a bid','Find a detail again','A bookmark opens the selected detail','Bookmark your first detail'],['Reporting dashboard','Growth lead before a weekly review','Isolate one acquisition channel','The table shows only the selected channel','Try a channel filter']];
+const keys=['PRODUCT','AUDIENCE','TASK','EXPECTED EVIDENCE · VERIFY IN FOOTAGE','CTA'];
+$('fields').innerHTML=keys.map((k,i)=>'<label for=f'+i+'>'+k+'</label><input id=f'+i+'>').join('');
+function update(){$('copy').textContent='Copy agent prompt ↗';$('out').value=keys.map((k,i)=>k+' — '+$('f'+i).value).join('\n')+'\n\n'+document.querySelector('#rules').textContent.trim()}
+function preset(){data[$('p').selectedIndex].forEach((v,i)=>$('f'+i).value=v);update()}
+$('p').onchange=preset;$('fields').oninput=update;$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('out').value);$('copy').textContent='Copied ✓'}catch{$('out').select();$('copy').textContent='Press Ctrl/Cmd + C'}};window.onload=preset
+</script>
+<script type=text/plain id=rules>
+
+# Demo to Short
+
+Respond in the user's language. Write the creative in the target market's language. Default to a 20-second 9:16 draft. Identify one audience, one moment of friction, one visible result and one next action. State assumptions. Ask only for essential missing evidence or rights.
+
+1. Inspect original media at scene changes and around the result. Record source timecodes, visible actions, exact numbers and units, and uncertainty. Flag private drawings, customer details and unlicensed assets. If no media is accessible, mark shots pending and deliver a storyboard without invented timestamps.
+2. Rank three possible hooks by relevance to the audience, visible proof and legibility on a phone (0–2 each, explain scores). Reject unsupported claims regardless of score. Pick one. Use the first three seconds to show a question and the action or outcome. Remove waits. Preserve the order of dependent steps.
+3. Produce an edit list with output time, source in/out, crop focus, overlay, narration and audio cue. Start with 0–3 question, 3–12 action, 12–17 result, 17–20 CTA. Adjust to evidence. Write timed SRT, natural speech with numbers spelled out, and a silent fallback. Read aloud for pace. Keep music below speech and listen for clipped words.
+4. Design A around the job context and B around a real result frame. Keep headline and logo consistent to isolate imagery. Never redraw precise UI, values or logos. Use generated scenes only for context and identify them. Retain original source pixels for proof. Check small previews and platform overlays.
+5. With media tools and permission, render requested assets, inspect first/middle/result/end frames, verify duration, dimensions, audio and caption sync. Otherwise return production instructions and identify unrendered outputs. Provide a short caption per requested channel. Never publish automatically.
+6. Define one test variable, audience, window and decision metric. Compare cover clicks per eligible cover impression only where measurable. For opening tests hold cover fixed and compare viewers remaining at 3s per start where available. Track activation separately with attributed first-use events. If unavailable flag the gap. Report counts, avoid causal claims from unmatched posts.
+
+Example: a contractor checking column spacing on a phone. Ask “How far apart are these columns?” Show both picked points, pause on the displayed distance and mark the area for review. Do not infer field dimensions or structural adequacy from a plan.
+</script></html>
