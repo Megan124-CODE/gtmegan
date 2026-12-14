@@ -1,0 +1,35 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TikTok Account Audit · Megan Liu</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(1100px,90%);background:#f6f3ec;color:#3e344a;font:16px/1.7 Arial,sans-serif;padding:32px 0}header,.actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #ccc2d2;padding-bottom:18px}small,header{font-size:13px;letter-spacing:.08em}h1{font:clamp(40px,6vw,78px)/1 Georgia;letter-spacing:-.045em;margin:44px 0 20px}a{color:inherit;text-underline-offset:4px}section,article{background:#fffdf9;border:1px solid #d6ccda;padding:clamp(14px,3vw,32px);margin:24px 0}section{background:linear-gradient(110deg,#eee8fa,#f8f6fc)}button,label{display:inline-block;font:inherit;background:#493758;color:white;border:1px solid #493758;padding:9px 19px;border-radius:40px;cursor:pointer}button{background:transparent;color:#493758}input[type=file]{max-width:100%;font:inherit}#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}#cards div{padding:16px;background:#eee9f4}b{display:block;font:32px Georgia;margin:5px 0}table{border-collapse:collapse;width:100%;white-space:nowrap}td,th{padding:9px;border-bottom:1px solid #ddd;text-align:right}td:first-child,th:first-child{text-align:left}textarea{font:inherit;width:100%;height:170px}select{padding:8px}#msg{overflow-wrap:anywhere}@media print{.actions,header,section,textarea,button,select{display:none}body{width:100%;font-size:10px}td,th{padding:3px}}
+</style>
+<header><a href="/gtm-ai/">← GTM AI 工具</a>PROJECT 002　/　MEGAN LIU</header>
+<h1>TikTok Account Audit</h1>
+<p>先看哪些视频带来播放，再看哪些视频把观众变成粉丝。导入一个账号的逐条视频 CSV，数据只在本地浏览器处理。</p>
+<section><div class="actions"><input id="file" type="file" accept=".csv" aria-label="选择视频数据"><button id="sample">试用模拟数据</button><a href="template.csv" download>下载示例模板</a></div>
+<p>一行一条视频，使用 UTF-8 编码。至少提供视频 ID 或主题，以及播放量。模板中的百分比请写成 12% 或 12。请先删除示例行。</p>
+<details><summary>数据范围与计算方法</summary>同一批数据使用相同统计口径。若导入累计播放，结果覆盖视频全生命周期。按发布时间筛选不能还原年度播放。互动率 =（赞 + 评 + 分享）÷ 播放量。千播增粉 = 视频增粉 ÷ 播放量 × 1,000。缺失值不计入中位数，重复 ID 保留首条有效记录。无 ID 时无法可靠去重。工具不访问 TikTok 账号。</details></section>
+<p id="msg" role="status"></p>
+<main hidden id="report"><div id="cards"></div><p id="note"></p>
+<article><div class="actions"><h2>视频表现</h2><select id="sort" aria-label="指标排序"><option value="views">播放量</option><option value="conversion">千播增粉</option><option value="completion">完播率</option><option value="er">互动率</option><option value="retention">3 秒留存</option></select><button onclick="window.print()">打印 / 保存 PDF</button></div>
+<div style="overflow:auto"><table><thead><tr><th>视频</th><th>播放</th><th>均看秒</th><th>3 秒留存</th><th>完播率</th><th>互动率</th><th>千播增粉</th></tr></thead><tbody id="list"></tbody></table></div></article>
+<h2>交给 AI 做进一步诊断</h2><p>下方只包含汇总数字。复制后可补充市场、目标、日期和脱敏的 Studio 截图，进一步核对四个分析页面。</p><textarea readonly id="prompt" aria-label="诊断指令"></textarea><button id="copy">复制诊断指令</button></main>
+<script src="audit.js"></script>
+<script>
+const el=id=>document.getElementById(id),fmt=(n,u='')=>n==null?'—':n.toLocaleString('en-US',{maximumFractionDigits:2})+u;
+let result;
+function render(){let k=el('sort').value;el('list').replaceChildren();for(let p of [...result.posts].sort((a,b)=>(b[k]??-1)-(a[k]??-1))){
+let tr=el('list').insertRow();for(let value of [p.title,fmt(p.views),fmt(p.watch),fmt(p.retention,'%'),fmt(p.completion,'%'),fmt(p.er,'%'),fmt(p.conversion)])tr.insertCell().textContent=value}}
+function show(csv,name){
+el('copy').textContent='复制诊断指令';el('report').hidden=true;
+try{result=audit(csv);let r=result,m=r.metrics;
+el('msg').textContent=name+' · 有效 '+r.posts.length+' 条，跳过 '+r.skipped+' 条，重复 '+r.duplicates+' 条，缩写近似值 '+r.approximate+' 个。年度播放字段覆盖 '+m.annual.n+' 条。';
+el('cards').replaceChildren();let lines=[];
+for(let [key,title,unit] of [['views','播放',''],['watch','均看时长',' 秒'],['completion','完播率','%'],['retention','3 秒留存','%'],['er','互动率','%'],['conversion','千播增粉','']]){
+let a=m[key],v=fmt(a.value,unit),box=document.createElement('div'),b=document.createElement('b');box.textContent=title+'中位数';b.textContent=v;box.append(b,'有效 '+a.n+' 条');el('cards').append(box);lines.push(title+'中位数 '+v+' (n='+a.n+')')}
+el('note').textContent='样本播放合计 '+fmt(r.total)+'，最高播放视频占比 '+fmt(r.topShare,'%')+'。'+(m.retention.n?'请对比相近片长与发布时间的视频。':'缺少 3 秒留存，不能从均看时长推算。')+' 优先对比播放和千播增粉排名，留意小样本。';
+el('prompt').value='请只读审计 TikTok 账号。以下为'+(name==='模拟数据'?name:'导入样本')+'，共 '+r.posts.length+' 条，时间口径待核实。'+lines.join('，')+'。分 Overview、Content、Viewers、Followers 标注证据和缺口。区分自然与付费、累计与期间数据。请提出三个单变量实验，给出前三秒开场、指标和复盘周期。不要编造缺失数据。';
+render();el('report').hidden=false}catch(e){el('msg').textContent=e.message}}
+el('file').onchange=async e=>{let f=e.target.files[0];if(f)show(await f.text(),f.name)};
+el('sample').onclick=()=>{el('file').value='';show("id,topic,date,views,likes,comments,shares,avg watch seconds,completion rate,new followers,3s retention\n1,Product walkthrough,2026-10-01,1200,24,3,9,5.1,12%,6,52%\n2,Quick tip,2026-10-02,2400,60,10,14,7.6,21%,8,67%\n3,Before and after,2026-10-03,900,35,4,6,6.4,18%,9,58%\n",'模拟数据')};el('sort').onchange=render;
+el('copy').onclick=async()=>{try{await navigator.clipboard.writeText(el('prompt').value);el('copy').textContent='已复制'}catch{el('prompt').select();el('copy').textContent='请按 Ctrl/Cmd + C'}};
+</script></html>
