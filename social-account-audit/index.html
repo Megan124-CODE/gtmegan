@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>社媒账号复盘 · Megan Liu</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f2ea;color:#393342;font:16px/1.8 Arial,"PingFang SC",sans-serif}header,footer,.links{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}header{padding:12px 6%;border-bottom:1px solid #d5cfdb;background:linear-gradient(100deg,#fff,#eceaf2)}a{color:inherit;text-underline-offset:5px}header a{text-decoration:none;font-size:14px}header a:first-child{font:italic 32px Georgia;letter-spacing:-2px}main{width:min(88%,1100px);margin:6vh auto}small,footer{font:12px/1.7 Arial;letter-spacing:.14em;color:#685976}h1,h2{font-family:Georgia,"Songti SC",serif;line-height:1.15;letter-spacing:-.04em;margin:14px 0}h1{font-size:clamp(40px,6vw,78px)}h2{font-size:clamp(34px,4vw,56px)}p{max-width:42em;color:#5b5362}article{display:grid;grid-template-columns:1.25fr 1fr;margin:38px 0;border:1px solid #c9c1d2;background:#fffdf9}section,aside{padding:clamp(22px,4vw,48px)}aside{background:linear-gradient(140deg,#ede9f6,#ddd7e8);display:grid;align-content:center}aside div{padding:14px 0;border-bottom:1px solid #bcb3c9}b{display:inline-block;color:#674f77;font:italic 20px Georgia;margin-right:14px}.links{justify-content:flex-start;font-size:14px;margin-top:26px}.links a:first-child{background:#503e60;color:white;padding:10px 22px;border-radius:30px;text-decoration:none}a:hover{opacity:.75}@media(max-width:740px){article{grid-template-columns:1fr}}
+select,textarea,button{display:block;width:100%;font:inherit;color:inherit;border:1px solid #bcb3c9;border-radius:10px;background:#fffdf9;padding:10px;margin:6px 0 18px}button{cursor:pointer;background:#503e60;color:white;border-radius:30px}textarea{height:22em;line-height:1.6}section,aside{min-width:0}#status{font-size:14px}h1{overflow-wrap:anywhere}</style>
+<header><a href="/">Megan. ✧</a><a href="/gtm-ai/">← 全部工具</a></header>
+<main><small>PROJECT 003　 /　 GTMates</small><h1>社媒账号复盘</h1><p>一篇笔记被收藏，另一篇带来客户。下一篇该写什么？选择平台和目标，生成给 AI 助手的复盘指令。</p>
+<article><section><small>01　 /　 选择复盘范围</small><h2>Social Account Audit</h2>
+<label>平台<select id="platform"><option>小红书</option><option>微信公众号</option><option>TikTok</option><option>Instagram</option><option>YouTube</option><option>抖音</option><option>其他社媒</option></select></label>
+<label>主要目标<select id="goal"><option>获得有效咨询</option><option>新增关注</option><option>提高收藏和分享</option><option>活动报名与到场</option><option>产品激活与付费</option><option>提升视频留存</option></select></label>
+<label>周期<select id="period"><option>最近 30 个完整自然日</option><option>最近 7 个完整自然日</option><option>本年年初至昨天</option><option>上一完整年度</option><option>附件覆盖的时间范围</option></select></label>
+<p>本页只生成指令，不连接账号或收集报表。请将脱敏后的后台截图或导出表交给你信任的 AI 助手。</p></section>
+<aside><small>02　 /　 复制给你的 AGENT</small><textarea readonly id="result" aria-label="复盘指令"></textarea><button id="copy">复制复盘指令</button><span id="status" role="status"></span></aside></article>
+<h2>先用示例试一次</h2><p>下载虚构样例，选择「附件覆盖的时间范围」，让助手比较四篇图文。A 和 C 都涨粉 10 人，但 C 每千次观看带来的关注是 A 的 12.5 倍。D 的线索数据为空，不能算作零。</p>
+<div class="links"><a href="https://github.com/Megan124-CODE/GrowthTM/tree/main/skills/social-account-audit">GitHub 使用指南 ↗</a><a href="https://raw.githubusercontent.com/Megan124-CODE/GrowthTM/main/skills/social-account-audit/example.csv">示例 CSV ↗</a><a href="https://raw.githubusercontent.com/Megan124-CODE/GrowthTM/main/skills/social-account-audit/SKILL.md">查看完整指令 ↗</a></div><p>助手无法打开链接时，把完整指令作为附件一并提供。</p><footer>READ MEGAN　✧　GTM AI TOOLS</footer></main>
+<script>
+const el=id=>document.getElementById(id)
+function build(){
+el('status').textContent=''
+el('result').value='请读取 https://raw.githubusercontent.com/Megan124-CODE/GrowthTM/main/skills/social-account-audit/SKILL.md\n按该流程分析我的'+el('platform').value+'账号。周期为'+el('period').value+'，主要目标是'+el('goal').value+'。\n仅使用我提供的脱敏数据或明确授权的只读后台。分别列出观看、收藏率、千次观看涨粉与业务结果，区分期间流量与作品累计数据。给出值得增加、减少和继续测试的选题，各附证据，再设计两周对照实验。缺失数据标为未知。若无法读取链接或附件，请告诉我需要提供什么。'
+}
+document.querySelectorAll('select').forEach(s=>s.onchange=build)
+build()
+el('copy').onclick=async()=>{try{await navigator.clipboard.writeText(el('result').value);el('status').textContent='已复制，请粘贴到 AI 对话中。'}catch{el('result').select();el('status').textContent='已选中指令，请手动复制。'}}
+</script></html>
